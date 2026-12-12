@@ -76,7 +76,7 @@ web-audit:
 ci: fmt-check test-race vuln web-test web-audit
 
 lint:
-    @golangci-lint run ./... 2>/dev/null || echo "golangci-lint not installed. Install with: brew install golangci-lint"
+    @golangci-lint run ./...
 
 clean:
     @rm -f {{BINARY_PATH}}
