@@ -6,52 +6,20 @@ on:
   pull_request:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+  web:
+    uses: jigsmiths/.github/.github/workflows/frontend.yml@main
+    with:
+      artifact: web-dist
+      audit: true
 
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: web/package-lock.json
-
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          check-latest: true
-
-      - name: Install just
-        uses: extractions/setup-just@v4
-
-      - name: Build frontend
-        run: cd web && npm ci && npm run build
-
-      - name: Install Go dependencies
-        run: go mod download
-
-      - name: Build
-        run: go build -v ./...
-
-      - name: Format
-        run: just fmt-check
-
-      - name: Lint
-        uses: golangci/golangci-lint-action@v9
-
-      - name: Test
-        run: just test-race
-
-      - name: Vulnerability check
-        run: just vuln
-
-      - name: Web tests
-        run: just web-test
-
-      - name: Web audit (production deps)
-        run: just web-audit
+  go:
+    needs: web
+    uses: jigsmiths/.github/.github/workflows/go.yml@main
+    with:
+      web-artifact: web-dist
+      race: true
+      vuln: true
