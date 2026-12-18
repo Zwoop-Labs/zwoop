@@ -3,6 +3,6 @@ module github.com/Zwoop-Labs/zwoop
 go 1.26
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/go-chi/chi/v5 v5.5.0
 )
