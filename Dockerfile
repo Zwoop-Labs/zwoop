@@ -14,7 +14,7 @@ COPY . .
 COPY --from=web-builder /app/web/dist ./web/dist
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags "-s -w -X main.version=${VERSION}" -o /zwoop ./cmd/zwoop
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates \
  && addgroup -S zwoop && adduser -S -G zwoop zwoop
 COPY --from=go-builder /zwoop /zwoop
